@@ -16,7 +16,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
 	build-essential cmake ninja-build pkg-config file wget ca-certificates \
 	qt6-base-dev qt6-base-dev-tools qmake6 qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools \
 	libqt6svg6-dev libqt6opengl6-dev qt6-multimedia-dev qt6-qpa-plugins qt6-wayland \
-	libgl-dev libegl-dev libepoxy-dev libsdl2-dev libzip-dev libsqlite3-dev libelf-dev \
+	libgl-dev libegl-dev libepoxy-dev libsdl2-dev libzip-dev zipcmp zipmerge ziptool libsqlite3-dev libelf-dev \
 	libpng-dev zlib1g-dev liblua5.4-dev \
 	libavcodec-dev libavformat-dev libavfilter-dev libavutil-dev libswscale-dev libswresample-dev \
 	libfuse2 patchelf desktop-file-utils
