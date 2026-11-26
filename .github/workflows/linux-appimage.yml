@@ -1,0 +1,33 @@
+name: Linux AppImage
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build AppImage
+        run: bash tools/linux/build-appimage.sh dist
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mGBA-PS2UI-x86_64.AppImage
+          path: dist/mGBA-PS2UI-x86_64.AppImage
+
+      - name: Publish as a release (direct download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete linux-latest --yes --cleanup-tag || true
+          gh release create linux-latest dist/mGBA-PS2UI-x86_64.AppImage \
+            --title "mGBA PS2 UI - Linux AppImage" \
+            --notes "Download, then run: chmod +x mGBA-PS2UI-x86_64.AppImage && ./mGBA-PS2UI-x86_64.AppImage"
