@@ -9,6 +9,9 @@ SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="${1:-$SRC/dist}"
 WORK="${WORK:-$SRC/build-linux}"
 mkdir -p "$WORK" "$OUT"
+# The script changes directory later, so both paths must be absolute
+OUT="$(cd "$OUT" && pwd)"
+WORK="$(cd "$WORK" && pwd)"
 
 echo "==> Installing build dependencies"
 sudo apt-get update
