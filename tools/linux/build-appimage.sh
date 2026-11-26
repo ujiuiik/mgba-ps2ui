@@ -27,7 +27,8 @@ cmake -S "$SRC" -B "$WORK/build" -G Ninja \
 	-DCMAKE_INSTALL_PREFIX=/usr \
 	-DBUILD_QT=ON -DBUILD_SDL=OFF -DFORCE_QT_VERSION=6 \
 	-DUSE_DISCORD_RPC=OFF -DBUILD_LTO=OFF \
-	-DBUILD_SUITE=OFF -DBUILD_CINEMA=OFF -DBUILD_UPDATER=OFF -DSKIP_GIT=ON
+	-DBUILD_SUITE=OFF -DBUILD_CINEMA=OFF -DBUILD_UPDATER=OFF -DSKIP_GIT=ON \
+	-DBUILD_STATIC=ON -DBUILD_SHARED=OFF
 
 echo "==> Building"
 cmake --build "$WORK/build" -j"$(nproc)"
@@ -51,6 +52,7 @@ export QMAKE="$(command -v qmake6 || echo /usr/lib/qt6/bin/qmake)"
 export EXTRA_QT_PLUGINS="svg;iconengines;imageformats;wayland-shell-integration;wayland-decoration-client;wayland-graphics-integration-client"
 export EXTRA_PLATFORM_PLUGINS="libqwayland-egl.so;libqwayland-generic.so"
 export APPIMAGE_EXTRACT_AND_RUN=1   # CI runners have no FUSE
+export LD_LIBRARY_PATH="$WORK/AppDir/usr/lib:$WORK/AppDir/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
 export LDAI_OUTPUT="$OUT/mGBA-PS2UI-x86_64.AppImage"
 DESKTOP="$(ls "$WORK"/AppDir/usr/share/applications/*.desktop | head -n1)"
 ./linuxdeploy-x86_64.AppImage \
